@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:java.testcontainers.org)",
+      "Skill(update-config)",
+      "Bash(./mvnw test-compile:*)",
+      "Bash(./mvnw test:*)",
+      "Bash(jar tf:*)",
+      "Bash(grep -v \"^$\")",
+      "Bash(find ~/.m2/repository/org/springframework/boot/spring-boot-restclient -name *.jar)",
+      "Bash(./mvnw dependency:tree --no-transfer-progress)",
+      "Bash(./mvnw dependency:get -Dartifact=org.springframework.boot:spring-boot-restclient:4.0.4 --no-transfer-progress)",
+      "Bash(find ~/.m2/repository/org/springframework/boot -name *.jar)",
+      "Bash(xargs -I{} sh -c \"jar tf {} 2>/dev/null | grep -i flyway | head -3 | sed \"\"s|^|{}:|\"\"\")",
+      "Bash(find ~/.m2/repository/org/springframework/boot -name *flyway* -o -name *migration*)",
+      "Bash(./mvnw dependency:get -Dartifact=org.springframework.boot:spring-boot-starter-flyway:4.0.4 --no-transfer-progress)",
+      "Bash(find ~/.m2/repository/org/springframework/boot/spring-boot-flyway -name *.jar)",
+      "Bash(git config:*)",
+      "Bash(gh auth:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git branch:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

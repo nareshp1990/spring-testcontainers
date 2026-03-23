@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: spring-testcontainers
+
+  # JPA Configuration
+  # ddl-auto: create-drop — Hibernate creates tables from entities on startup, drops on shutdown.
+  # This is safe for tests. Concept 10 overrides this to 'none' to let Flyway handle DDL.
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Kafka Configuration
+  kafka:
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest          # read from beginning when no committed offset exists
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  # Flyway — disabled by default. Concept 10 enables it via @TestPropertySource.
+  flyway:
+    enabled: false
